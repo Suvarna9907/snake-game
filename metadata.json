@@ -1,0 +1,6 @@
+{
+  "name": "NEON_GLITCH: SNAKE & SYNC",
+  "description": "A retro-futurist glitch-art experience combining a classic snake game with an integrated music player. Built with React and Tailwind CSS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

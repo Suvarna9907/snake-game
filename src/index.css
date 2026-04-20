@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-mono: "VT323", "JetBrains Mono", ui-monospace, monospace;
+  --color-cyan: #00ffff;
+  --color-magenta: #ff00ff;
+}
+
+@layer base {
+  body {
+    @apply bg-black text-cyan font-mono overflow-hidden;
+    background-image: 
+      radial-gradient(circle at 50% 50%, rgba(20, 20, 20, 1) 0%, rgba(0, 0, 0, 1) 100%);
+  }
+}
+
+@layer utilities {
+  .scanline {
+    width: 100%;
+    height: 100px;
+    z-index: 99;
+    background: linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(255, 255, 255, 0.05) 10%,
+      rgba(0, 0, 0, 0.1) 100%
+    );
+    opacity: 0.1;
+    position: absolute;
+    bottom: 100%;
+    animation: scanline 6s linear infinite;
+    pointer-events: none;
+  }
+
+  .noise {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://grainy-gradients.vercel.app/noise.svg');
+    opacity: 0.05;
+    pointer-events: none;
+    z-index: 100;
+  }
+
+  @keyframes scanline {
+    0% { bottom: 100%; }
+    80% { bottom: 100%; }
+    100% { bottom: -100%; }
+  }
+
+  .glitch-border {
+    border: 2px solid theme('colors.cyan');
+    box-shadow: 
+      0 0 10px theme('colors.cyan'),
+      -2px 0 0 theme('colors.magenta'),
+      2px 0 0 theme('colors.cyan');
+  }
+
+  .glitch-shadow-cyan {
+    text-shadow: 2px 2px theme('colors.magenta'), -2px -2px theme('colors.cyan');
+  }
+}
+
